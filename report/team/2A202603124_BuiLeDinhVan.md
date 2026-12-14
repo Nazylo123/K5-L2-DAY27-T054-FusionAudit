@@ -12,11 +12,11 @@
 - Ngưỡng đã đề xuất và con số làm căn cứ: P3 không sửa ngưỡng; P1 phụ trách chốt ngưỡng từ phân bố track_health. P3 dùng ngưỡng đã khóa để xác nhận cờ và ghi bằng chứng.
 - Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): `sequence_03 / frame 12 / track 4 và 6 / cam01`, đúng; hai track đổi vị trí cho nhau tại điểm nhảy, phù hợp lỗi nhầm ID và cờ `LBL`.
 - Một lần đổi ý khi thấy số liệu mới: Ban đầu có thể xem jump 84 m/s là lỗi đo; khi mở frame trước/sau cùng cam01 và thấy track 4/6 đổi vị trí, kết luận là nhầm ID chứ không phải xe thực chạy quá tốc độ.
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: xe đỗ/xe chạy cùng lệch ở calibration; ở đồng bộ, xe đỗ khớp còn xe chạy lệch tăng theo chuyển động.
+- Dấu hiệu quan sát trong `sequence_03` để nhận diện đồng bộ: tại `cam05` frame 3 xe đỗ lệch ~3.1 px, xe chạy lệch ~14.7 px.
 
 ## 3. Bằng chứng
 
-- Các dòng P3 đã ghi trong `ket-qua/audit_log.csv` gồm 4 lượt `sequence_03`; bảng precision và dấu hiệu calibration/dồng bộ nằm trong `ket-qua/check_report.md`.
+- Các dòng P3 đã ghi trong `ket-qua/audit_log.csv` gồm 4 lượt `sequence_03`; bảng precision và bằng chứng `moving_only`, `yaw_flip`, `implied_speed` nằm trong `ket-qua/check_report.md`.
 - P3 không sửa `thresholds.yaml`, `flags_01..04.csv`, `qc6.csv` hoặc `decision.md`; chỉ quản lý nhật ký, báo cáo và slide thuộc vai trò Điều phối.
 
 ## 4. Exit ticket (3 câu)
