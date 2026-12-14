@@ -15,18 +15,21 @@
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` khi chạy đúng 1 lần bằng ngưỡng khóa tại tag `lock-d27` (tổng **3 cờ**, không chỉnh ngưỡng):
 
-Chưa có gói hold-out `sequence_05` trong môi trường làm bài nên chưa chạy sequence 05 và không bịa kết quả. Khi P2 phát và giải nén gói, P2 chạy đúng một lần với ngưỡng đã khóa; P3 ghi thêm lượt xem trong quỹ còn lại vào `audit_log.csv`.
+- `calib_step` trên **`cam01` frame `12–19`**: lệch **`0.75 deg`** (> ngưỡng lô `0.5 deg`), cả xe đỗ (`~13.5 px`) lẫn xe chạy (`~12.2 px`) cùng lệch đều → dấu hiệu calibration **`SNS`**.
+- `implied_speed` trên **`track 3` (`95 m/s`)** và **`track 8` (`91 m/s`)** tại **frame `14–15`**: tốc độ bước vượt `40 m/s` kèm hoán đổi chiều dài (`4.31 ↔ 4.40 m`) → lỗi đổi ID **`LBL`**.
+- `cam03` (`2.29–2.62 px`) và `cam05` (`2.09–2.18 px`) sạch calibration/đồng bộ; 8/10 track còn lại sạch (`332–408` điểm LiDAR, `size_cv = 0.0`, `max_yaw_jump = 0.0 deg`). Quỹ mở ảnh còn dư `20 / 30` lượt nếu cần xác nhận thêm trên CVAT.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất sẽ lấy từ `ket-qua/qc6.csv` và `ket-qua/decision.md` do P4 phụ trách.
+Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết đầy đủ trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-- Sequence 02 cam03 frame 1 track 7: Release; độ lệch 4.5 px nằm trong ngưỡng không báo cờ.
-- Sequence 01 cam03 frame 8-19: Rework theo đơn vị camera/đoạn; calibration đồng nhất xe đỗ và xe chạy, mã `SNS`.
-- Sequence 03 cam05 frame 0-9: Rework theo đơn vị camera/đoạn; xe đỗ khớp ~2.1 px còn xe chạy lệch ~12.6 px, bằng chứng lệch đồng bộ `SNS`/`PRC`.
-- Các mở lại sau Hold/Rework phải nêu frame, camera và track cụ thể; không Hold cả sequence nếu bằng chứng đã xác định nhỏ hơn.
+- **`sequence_01`:** Rework `cam03` f8–19 (`SNS`, `1.10 deg`) và `track 3` f10–19 (`LBL`, `size_drift +25%`); Release `cam01`, `cam05` & phần còn lại.
+- **`sequence_02`:** **Release** toàn bộ (`0` cờ, frame biên `cam03` f1 `moving−static = 4.5 px`, trung vị `2.24 px < 9 px`).
+- **`sequence_03`:** Rework `cam05` f0–9 (`SNS`/`PRC`, `moving−static = 9.7 px`), `track 2` f6–9 (`LBL`, `yaw_flip 180°`) và `track 4/6` f11–12 (`LBL`, ID swap `84 m/s`); Release `cam01`, `cam03` & phần còn lại.
+- **`sequence_04`:** Rework `track 5` f0–19 (`LBL`, `l = 9.50 m`) và xóa `track 90` f4–11 (`LBL`/`MDL`, box ma `0` điểm LiDAR); Release cả 3 camera sau khi sửa 2 track trên.
+- **`sequence_05` (Hold-out):** Rework `cam01` f12–19 (`SNS`, `0.75 deg`) và `track 3/8` f14–15 (`LBL`, `91–95 m/s`); Release `cam03`, `cam05` & phần còn lại sau khi xử lý 2 lỗi trên.
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 

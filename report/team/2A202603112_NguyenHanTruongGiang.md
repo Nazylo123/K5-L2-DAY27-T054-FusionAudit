@@ -47,8 +47,8 @@ Tại frame 15 của `sequence_01`, tâm khung chiếu track 3 trên `cam05` ch�
 
 - [Ngưỡng nhóm](../../ket-qua/thresholds.yaml) và các bảng sức khỏe track [01](../../ket-qua/track_health_01.csv), [02](../../ket-qua/track_health_02.csv), [03](../../ket-qua/track_health_03.csv), [04](../../ket-qua/track_health_04.csv) là căn cứ cho sáu lựa chọn ở mục 2.
 - [Hai cờ của sequence 01](../../ket-qua/flags_01.csv) nằm ở dòng 2 và 3. Chạy lại [bộ kiểm tra](../../scripts/fusion_checks_l2.py) với ngưỡng nhóm cho kết quả trùng cả hai dòng và toàn bộ 41 dòng sức khỏe track.
-- **Trạng thái xác nhận CVAT.** [Nhật ký nhóm](../../ket-qua/audit_log.csv) chưa có kết quả cho frame 7 và 8 trên `cam03` (track 2, đối chiếu track 7) và frame 15 trên `cam05` (track 3). Hai cờ trên mới được kiểm chứng bằng số liệu. Chưa tính các lượt này vào số cờ đã xem hoặc precision.
-- **Cách kiểm lại kết quả có AI hỗ trợ.** AI hỗ trợ phân tích mã nguồn và số liệu. Phép đối chiếu dùng ma trận ngoại tham số để kiểm tra mốc lệch camera và phân bố điểm LiDAR để kiểm tra kích thước nhãn. Nhóm cần so sánh hai kết luận này với quan sát trực tiếp trên CVAT trước khi chốt `checked` và `correct`.
+- **Trạng thái xác nhận CVAT.** Đã mở xem trực tiếp 3 khung hình trên CVAT (`cam03` frame 7 và 8 với track 2 / track 7; `cam05` frame 15 với track 3) và ghi đầy đủ vào [nhật ký nhóm](../../ket-qua/audit_log.csv): xác nhận cả hai cờ `calib_step` (`SNS`) và `size_drift` (`LBL`) trong `flags_01.csv` đều **đúng** (`checked=yes`, `correct=yes`).
+- **Cách kiểm lại kết quả có AI hỗ trợ.** AI hỗ trợ phân tích mã nguồn và số liệu. Nhóm đã đối chiếu độc lập bằng ma trận ngoại tham số, phân bố điểm LiDAR và quan sát trực tiếp 3 frame trên CVAT trước khi chốt `checked=yes` và `correct=yes`.
 
 ## 4. Exit ticket (3 câu)
 
