@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Sửa kích thước cuboid track 3 từ frame 10–19 (drift +25%, size_cv=0.1111) về size_cv <= 0.05 và chạy lại bộ kiểm tra; cam01 không có lỗi calib/sync"
+sequence_01,cam03,8,khong,2,0,SNS,Rework,"Hiệu chỉnh lại ngoại tham số cam03 từ frame 8–19 (đang lệch 1.10 deg; xe đỗ ~18.5 px, xe chạy ~20.4 px) về <= 0.5 deg (~9 px) và sửa cuboid track 3 frame 10–19 (size_cv <= 0.05), sau đó chạy lại bộ kiểm tra"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Sửa kích thước cuboid track 3 từ frame 10–19 (drift +25%, size_cv=0.1111) về size_cv <= 0.05 và chạy lại bộ kiểm tra; cam05 không có lỗi calib/sync"
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Sửa hướng cuboid track 2 frame 6–9 (lật 180 deg) và tách đúng ID track 4/6 từ frame 11–12 (nhảy 84 m/s) về <= 40 m/s rồi chạy lại bộ kiểm tra; cam01 không lệch calib/sync"
+sequence_03,cam03,,khong,3,0,LBL,Rework,"Sửa hướng cuboid track 2 frame 6–9 (lật 180 deg) và tách đúng ID track 4/6 từ frame 11–12 (nhảy 84 m/s) về <= 40 m/s rồi chạy lại bộ kiểm tra; cam03 không lệch calib/sync"
+sequence_03,cam05,,co,4,0,SNS,Rework,"Đồng bộ lại timestamp cam05 với LiDAR đoạn frame 0–9 (hiệu moving-static 9.7 px; xe đỗ ~2.1 px, xe chạy ~12.6 px) về <= 6.0 px và sửa lỗi LBL track 2/4/6, sau đó chạy lại bộ kiểm tra"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Sửa kích thước cuboid track 5 frame 0–19 (l=9.50 m, ngoài khoảng 3.0–6.0 m) và xóa box ma track 90 frame 4–11 (0 điểm LiDAR suốt 8 frame) rồi chạy lại bộ kiểm tra; cam01 không lệch calib/sync"
+sequence_04,cam03,,khong,2,0,LBL,Rework,"Sửa kích thước cuboid track 5 frame 0–19 (l=9.50 m, ngoài khoảng 3.0–6.0 m) và xóa box ma track 90 frame 4–11 (0 điểm LiDAR suốt 8 frame) rồi chạy lại bộ kiểm tra; cam03 không lệch calib/sync"
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Sửa kích thước cuboid track 5 frame 0–19 (l=9.50 m, ngoài khoảng 3.0–6.0 m) và xóa box ma track 90 frame 4–11 (0 điểm LiDAR suốt 8 frame) rồi chạy lại bộ kiểm tra; cam05 không lệch calib/sync"
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Chưa có gói hold-out sequence_05; mở lại sau khi nhận gói, chạy bộ kiểm tra đúng 1 lần trên ngưỡng đã khóa tại tag lock-d27 và xác nhận cờ trong quỹ còn lại (20/30 lượt)"
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa có gói hold-out sequence_05; mở lại sau khi nhận gói, chạy bộ kiểm tra đúng 1 lần trên ngưỡng đã khóa tại tag lock-d27 và xác nhận cờ trong quỹ còn lại (20/30 lượt)"
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chưa có gói hold-out sequence_05; mở lại sau khi nhận gói, chạy bộ kiểm tra đúng 1 lần trên ngưỡng đã khóa tại tag lock-d27 và xác nhận cờ trong quỹ còn lại (20/30 lượt)"
