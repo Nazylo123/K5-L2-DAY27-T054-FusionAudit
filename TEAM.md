@@ -23,10 +23,12 @@
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
-
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 2 (tốc độ 0.57 m/s).
+- Xe chạy track: 7 (tốc độ 13.05 m/s).
+- Nhân chứng đang bất đồng (nếu có): Chưa phát hiện bất đồng
+  rõ rệt giữa điểm LiDAR, cuboid 3D và ảnh camera tại frame 0.
+  Trên cam01, độ lệch hình chiếu của track 2 là 0.87 px
+  và track 7 là 0.78 px, đều nằm trong ngưỡng cho phép.
 
 ## Cá nhân
 
