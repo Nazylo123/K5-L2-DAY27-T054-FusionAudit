@@ -1,11 +1,11 @@
 seq,frame,track_id,cam,reviewer,reason,finding
-sequence_01,0,1,cam03,P1,calib_step: kiem tra ba nhan chung o frame dau,size_drift: cuboid va lidar dong y tai frame 0
-sequence_01,8,1,cam03,P1,calib_step: kiem tra buoc nhay tren doan frame 8-19,xe do track 1 va track 7 lech nhu nhau tai cam03 -> SNS calibration
-sequence_01,10,3,cam03,P1,size_drift: kiem tra box track 3 thay doi kich thuoc o frame 10-19,l thay doi 25 so voi 3 frame dau -> LBL
-sequence_02,1,7,cam03,P2,sequence sach: mo anh tai track 7 frame 1,4.5 px la bien khong du lon de sinh cờ; ngưỡng không qua lòng
-sequence_03,3,7,cam05,P3,moving_only: so sanh xe đo track 1 va xe chạy track 7 tren cung cam05 frame 3,xe đo khoang 3.1 px; xe chạy khoang 14.7 px -> SNS/PRC dong bo thoi gian
-sequence_03,7,2,cam03,P3,yaw_flip: xem huong mũi tên cuboid track 2 va anh cam03 frame 7,huong bi lat nguoc 180 -> LBL
-sequence_03,11,4,cam01,P3,implied_speed: xem vi tri t4 va t6 truoc diem nhay tai frame 11,t4 ben trai va t6 ben phai; chua thay doi ID
-sequence_03,12,4,cam01,P3,implied_speed: mo anh sau diem nhay tai frame 12,t4 va t6 doi vi tri/ID; cờ track 4 va track 6 deu Dung -> LBL
-sequence_04,0,5,cam01,P4,size_plausible: kiem tra kich thuoc l=9.50 cua track 5,l vuot ngoai khoang 3.0-6.0 m -> LBL
-sequence_04,4,90,cam01,P4,no_support: kiem tra box ma track 90 o frame 4-11,track 90 co duoi 10 diem LiDAR -> LBL/MDL
+sequence_01,7,2,cam03,P1,calib_step: kiem tra moc truoc buoc nhay tai cam03 frame 7,xe do t2 (~0.8 px) va xe chay t7 (~3.0 px) van khop than xe truoc frame 8
+sequence_01,8,2,cam03,P1,calib_step: xac nhan buoc nhay tu frame 8-19 tren cam03,ca xe do t2 (~15.8 px) va xe chay t7 (~23.6 px) cung lech tren cam03 -> co dung (SNS calibration)
+sequence_01,15,3,cam05,P1,size_drift: kiem tra cuboid track 3 frame 10-19 tren cam05,cuboid t3 keo dai 5.44 m (+25% so voi 4.35 m o f0-9) thua khoi than xe -> co dung (LBL)
+sequence_02,1,7,cam03,P2,sequence sach: soat nguoc frame bien moving-static 4.5 px tren cam03,t7 gan mep phai lech nhe (<9 px / 0.5 deg); 3D ho nhe ria diem nhung khong co loi calib/sync/nhan -> xac nhan seq02 sach
+sequence_03,3,7,cam05,P3,moving_only: so sanh xe do track 1 va xe chay track 7 tren cung cam05 frame 3,xe do t1 khop (~3.1 px) con xe chay t7 lech ro (~14.7 px) -> co dung (SNS/PRC dong bo thoi gian)
+sequence_03,7,2,cam03,P3,yaw_flip: kiem tra huong mui ten cuboid track 2 tai cam03 frame 7,huong cuboid t2 lat nguoc 180 deg so voi chieu xe -> co dung (LBL)
+sequence_03,11,4,cam01,P3,implied_speed: xem vi tri t4 va t6 truoc diem nhay tai cam01 frame 11,t4 o vi tri ben trai va t6 o ben phai; chua thay doi ID
+sequence_03,12,4,cam01,P3,implied_speed: xem vi tri t4 va t6 sau diem nhay tai cam01 frame 12,t4 va t6 hoan doi vi tri/ID cho nhau -> xac nhan ca 2 co t4 va t6 deu dung (LBL)
+sequence_04,0,5,cam01,P4,size_plausible: kiem tra kich thuoc l=9.50 m cua track 5 tren cam01 frame 0,cuboid t5 bi keo dai bat thuong vuot dai 3.0-6.0 m cua xe con -> co dung (LBL)
+sequence_04,4,90,cam01,P4,no_support: kiem tra box ma track 90 (0 diem LiDAR) tai cam01 frame 4,mat duong trong khong co xe va 0 diem LiDAR suot frame 4-11 -> co dung (LBL/MDL)
