@@ -2,8 +2,8 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
+- Tên nhóm: T054 (Lớp L2A)
+- Nhánh thực hiện: A
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
